@@ -1,0 +1,32 @@
+:root { color-scheme: light dark; --accent: #0b7a75; }
+@media (prefers-color-scheme: dark) { :root { --accent: #4fd1c5; } }
+
+body { width: 240px; margin: 0; padding: 20px; font: 13px system-ui, sans-serif; }
+
+#level {
+  display: block;
+  text-align: center;
+  font-size: 44px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#level.boost { color: var(--accent); }
+
+#slider { width: 100%; margin: 16px 0; accent-color: var(--accent); }
+
+.row { display: grid; grid-template-columns: 1fr 1.5fr 1.5fr 1fr; gap: 8px; }
+
+button {
+  padding: 8px 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+#status { margin: 12px 0 0; text-align: center; }
+#status:empty { display: none; }
