@@ -17,8 +17,9 @@ const toPosition = (percent) =>
 function render(percent) {
   currentPercent = percent;
   slider.value = toPosition(percent);
-  level.textContent = `${percent}%`;
-  level.classList.toggle("boost", percent > 100);
+level.value = `${percent}%`;
+level.classList.toggle("boost", percent > 100);
+level.classList.toggle("quiet", percent < 100);
 }
 
 async function send(type, percent) {
@@ -42,6 +43,18 @@ document.addEventListener("click", ({ target }) => {
   const { step, set } = target.dataset;
   if (step) setVolume(currentPercent + Number(step));
   if (set) setVolume(Number(set));
+});
+
+level.addEventListener("focus", () => level.select());
+
+level.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") level.blur();
+});
+
+level.addEventListener("change", () => {
+  const value = parseInt(level.value, 10);
+  if (Number.isNaN(value)) render(currentPercent);
+  else setVolume(value);
 });
 
 async function init() {
