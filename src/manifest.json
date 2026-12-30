@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Loudencer - Tab Volume Booster",
+  "version": "1.0.0",
+  "description": "Set each tab volume from 0% to 600%",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "tabCapture", "offscreen"],
+  "background": { "service_worker": "connector.js" },
+  "icons": { "128": "icons/volume.png" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icons/volume.png"
+  }
+}
